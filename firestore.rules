@@ -1,0 +1,184 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global Safety Net — default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global Hardened Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'efastqa@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidVacancyFields(data) {
+      return data.title is string && data.title.size() >= 2 && data.title.size() <= 140
+        && data.country is string && data.country.size() >= 2 && data.country.size() <= 80
+        && data.salary is string && data.salary.size() >= 2 && data.salary.size() <= 120
+        && data.description is string && data.description.size() <= 1000
+        && data.deadline is string && data.deadline.size() >= 1 && data.deadline.size() <= 40
+        && data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128
+        && data.createdAt is timestamp;
+    }
+
+    function isValidVacancyCreate(data) {
+      return data.keys().hasAll(['title', 'country', 'salary', 'description', 'deadline', 'authorUid', 'createdAt'])
+        && data.keys().hasOnly(['title', 'country', 'salary', 'description', 'deadline', 'authorUid', 'createdAt'])
+        && isValidVacancyFields(data)
+        && data.authorUid == request.auth.uid
+        && data.createdAt == request.time;
+    }
+
+    function isValidVacancyUpdate(data) {
+      return data.keys().hasAll(['title', 'country', 'salary', 'description', 'deadline', 'authorUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['title', 'country', 'salary', 'description', 'deadline', 'authorUid', 'createdAt', 'updatedAt'])
+        && isValidVacancyFields(data)
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidOfferFields(data) {
+      return data.route is string && data.route.size() >= 3 && data.route.size() <= 140
+        && data.airline is string && data.airline.size() >= 2 && data.airline.size() <= 100
+        && data.price is string && data.price.size() >= 2 && data.price.size() <= 100
+        && data.validUntil is string && data.validUntil.size() >= 1 && data.validUntil.size() <= 40
+        && data.details is string && data.details.size() <= 1000
+        && data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128
+        && data.createdAt is timestamp;
+    }
+
+    function isValidOfferCreate(data) {
+      return data.keys().hasAll(['route', 'airline', 'price', 'validUntil', 'details', 'authorUid', 'createdAt'])
+        && data.keys().hasOnly(['route', 'airline', 'price', 'validUntil', 'details', 'authorUid', 'createdAt'])
+        && isValidOfferFields(data)
+        && data.authorUid == request.auth.uid
+        && data.createdAt == request.time;
+    }
+
+    function isValidOfferUpdate(data) {
+      return data.keys().hasAll(['route', 'airline', 'price', 'validUntil', 'details', 'authorUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['route', 'airline', 'price', 'validUntil', 'details', 'authorUid', 'createdAt', 'updatedAt'])
+        && isValidOfferFields(data)
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidInquiryFields(data) {
+      return data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
+        && data.phone is string && data.phone.size() >= 6 && data.phone.size() <= 40
+        && data.email is string && data.email.size() <= 150
+        && data.inquiryType in ['flight', 'visa', 'tour', 'general']
+        && data.subject is string && data.subject.size() >= 2 && data.subject.size() <= 160
+        && data.travelDate is string && data.travelDate.size() <= 30
+        && data.travelers is string && data.travelers.size() <= 20
+        && data.message is string && data.message.size() <= 2000
+        && data.status in ['new', 'contacted', 'resolved']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidInquiryCreate(data) {
+      return data.keys().hasAll(['fullName', 'phone', 'email', 'inquiryType', 'subject', 'travelDate', 'travelers', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['fullName', 'phone', 'email', 'inquiryType', 'subject', 'travelDate', 'travelers', 'message', 'status', 'createdAt'])
+        && isValidInquiryFields(data)
+        && data.status == 'new'
+        && data.createdAt == request.time;
+    }
+
+    function isValidInquiryUpdate(data) {
+      return data.keys().hasAll(['fullName', 'phone', 'email', 'inquiryType', 'subject', 'travelDate', 'travelers', 'message', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['fullName', 'phone', 'email', 'inquiryType', 'subject', 'travelDate', 'travelers', 'message', 'status', 'createdAt', 'updatedAt'])
+        && isValidInquiryFields(data)
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role'])
+        && data.keys().hasOnly(['email', 'role'])
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 150
+        && data.role == 'admin';
+    }
+
+    // 4. Collection Rules
+
+    // Public catalog of GCC job vacancies (bounded queries); admin-only writes
+    match /vacancies/{vacancyId} {
+      allow get: if isValidId(vacancyId);
+      allow list: if request.query.limit != null && request.query.limit <= 50;
+      allow create: if isValidId(vacancyId) && isValidVacancyCreate(incoming()) && isAdmin();
+      allow update: if isValidId(vacancyId)
+        && isValidVacancyUpdate(incoming())
+        && isAdmin()
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'country', 'salary', 'description', 'deadline', 'updatedAt']);
+      allow delete: if isValidId(vacancyId) && isAdmin();
+    }
+
+    // Public catalog of Flight Ticket Offers (bounded queries); admin-only writes
+    match /offers/{offerId} {
+      allow get: if isValidId(offerId);
+      allow list: if request.query.limit != null && request.query.limit <= 50;
+      allow create: if isValidId(offerId) && isValidOfferCreate(incoming()) && isAdmin();
+      allow update: if isValidId(offerId)
+        && isValidOfferUpdate(incoming())
+        && isAdmin()
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['route', 'airline', 'price', 'validUntil', 'details', 'updatedAt']);
+      allow delete: if isValidId(offerId) && isAdmin();
+    }
+
+    // Customer inquiries (PII protected): visitors can submit; only verified admins can read/manage
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && isAdmin();
+      allow list: if isAdmin() && request.query.limit != null && request.query.limit <= 50;
+      allow create: if isValidId(inquiryId) && isValidInquiryCreate(incoming());
+      allow update: if isValidId(inquiryId)
+        && isValidInquiryUpdate(incoming())
+        && isAdmin()
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(inquiryId) && isAdmin();
+    }
+
+    // Trusted admin records
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isVerifiedUser() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin() && request.query.limit != null && request.query.limit <= 50;
+      allow create, update: if isValidId(uid) && isValidAdminUser(incoming()) && isAdmin();
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+
+    // Connection health-check document (getDocFromServer on boot)
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+    }
+  }
+}

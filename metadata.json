@@ -1,0 +1,6 @@
+{
+  "name": "AL Tawi Travels - Kurunagala | GCC Work Visas, Flight Bookings & Sri Lanka Tours",
+  "description": "AL Tawi Travels in Kurunagala, Sri Lanka. Specializing in all kinds of GCC employment work visas (UAE, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait), instant flight ticket bookings, and luxury Sri Lanka tours.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

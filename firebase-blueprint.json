@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "Vacancy": {
+      "title": "GCC Job Vacancy",
+      "description": "Verified GCC employment opportunity published by AL Tawi Travels.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "country": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "salary": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "deadline": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "country", "salary", "description", "deadline", "authorUid", "createdAt"]
+    },
+    "TicketOffer": {
+      "title": "Flight Ticket Offer",
+      "description": "Promotional airline fare or GCC worker route offer published by AL Tawi Travels.",
+      "type": "object",
+      "properties": {
+        "route": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "airline": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "price": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "validUntil": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "details": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["route", "airline", "price", "validUntil", "details", "authorUid", "createdAt"]
+    },
+    "Inquiry": {
+      "title": "Customer Inquiry",
+      "description": "Flight, GCC visa, or tour inquiry submitted by website visitors for the Admin Inbox.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "email": { "type": "string", "minLength": 0, "maxLength": 150 },
+        "inquiryType": { "type": "string", "enum": ["flight", "visa", "tour", "general"] },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "travelDate": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "travelers": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "message": { "type": "string", "minLength": 0, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "contacted", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "phone", "email", "inquiryType", "subject", "travelDate", "travelers", "message", "status", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "Admin User",
+      "description": "Authorized agency administrator record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "role": { "type": "string", "enum": ["admin"] }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/vacancies/{vacancyId}": {
+      "schema": { "$ref": "#/entities/Vacancy" },
+      "description": "Publicly browsable live GCC job vacancies managed exclusively by AL Tawi Travels admins."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/TicketOffer" },
+      "description": "Publicly browsable flight ticket offers managed exclusively by AL Tawi Travels admins."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Customer inquiries (PII protected: create-only for visitors, read/manage restricted to admins)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Trusted admin registry."
+    }
+  }
+}
