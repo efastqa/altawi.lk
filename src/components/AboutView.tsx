@@ -75,18 +75,26 @@ export default function AboutView({ setCurrentTab }: AboutViewProps) {
               </div>
             </div>
 
-            <div className="relative">
-              <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+            <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+              <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-[#10243A] aspect-[4/5]">
                 <img
-                  src="/src/assets/images/tours_sri_lanka_1797251060480.jpg"
-                  alt="Sri Lanka scenic train journey"
-                  className="w-full h-[450px] object-cover"
+                  src="/assets/aistudio/PHOTO-2026-12-14-16-03-37_836dc7cf.jpg"
+                  alt="Hasri - Managing Director, AL Tawi Travels"
+                  className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />
               </div>
-              <div className="absolute -bottom-6 -left-6 bg-[#10243A] text-white p-6 rounded-2xl shadow-xl hidden sm:block max-w-xs border border-white/10">
-                <p className="text-sm italic font-serif text-[#D6AE62] mb-2">"Your Journey, Our Passion. We treat every traveler like family."</p>
-                <p className="text-xs font-semibold">— Hasri, Founder</p>
+              <div className="rounded-3xl overflow-hidden shadow-xl border-4 border-white">
+                <img
+                  src="/src/assets/images/tours_sri_lanka_1797251060480.jpg"
+                  alt="Sri Lanka scenic train journey"
+                  className="w-full h-[320px] object-cover"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+              <div className="sm:col-span-2 bg-[#10243A] text-white p-6 rounded-2xl shadow-xl border border-white/10">
+                <p className="text-sm italic font-serif text-[#D6AE62] mb-2">&quot;Your Journey, Our Passion. We treat every traveler and worker like family.&quot;</p>
+                <p className="text-xs font-semibold">— Hasri, Managing Director & Founder</p>
               </div>
             </div>
 

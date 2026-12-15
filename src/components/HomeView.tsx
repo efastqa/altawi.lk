@@ -38,12 +38,12 @@ export default function HomeView({ setCurrentTab, onSelectDestination }: HomeVie
         {/* Background Image with Scrim */}
         <div className="absolute inset-0 z-0">
           <img
-            src="/src/assets/images/hero_travel_clean_1797252135687.jpg"
-            alt="AL Tawi Travels Flight Booking and Travel Agency"
+            src="/src/assets/images/modern_airline_hero_1797338993211.jpg"
+            alt="AL Tawi Travels Modern Airline & Flight Booking"
             className="w-full h-full object-cover"
             referrerPolicy="no-referrer"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#10243A]/95 via-[#10243A]/65 to-black/45" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#10243A]/95 via-[#10243A]/60 to-black/40" />
         </div>
 
         {/* Hero Content */}
