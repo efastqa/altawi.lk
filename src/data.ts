@@ -68,15 +68,15 @@ export const GCC_WORK_VISAS = [
     ],
   },
   {
-    country: 'Qatar',
+    country: 'Qatar (HAYA A1, A2 & Work Visas)',
     image: '/src/assets/images/hero_travel_agency_flight_1797252011270.jpg',
     description:
-      'Doha Qatar employment entry visas, work residence permits, Ministry of Interior (MOI) approvals, and police clearance attestations.',
+      'Complete Qatar visa processing including Qatar HAYA A1 & A2 visas, tourist/residency permits, Doha employment entry visas, Ministry of Interior (MOI) approvals, and police clearance attestations.',
     features: [
-      'Employment Entry Permits',
-      'RP (Residence Permit) Stamping',
+      'Qatar HAYA A1 & A2 Visa Services',
+      'Employment Entry Permits & RP Stamping',
       'Medical Commission Assistance',
-      'Metrash2 Guidance',
+      'Metrash2 & MOI Guidance',
     ],
   },
   {
