@@ -39,7 +39,7 @@ export default function Footer({ setCurrentTab }: FooterProps) {
               <img
                 src="/assets/aistudio/altawi_f7eba85e.jpg"
                 alt="AL Tawi Travels Logo"
-                className="w-10 h-10 rounded-xl object-contain bg-white p-1 shadow-md"
+                className="w-12 h-12 rounded-xl object-cover bg-white p-1 shadow-md"
                 referrerPolicy="no-referrer"
               />
               <span className="text-xl font-bold font-serif">AL Tawi Travels</span>

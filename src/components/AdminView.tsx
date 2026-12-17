@@ -360,7 +360,7 @@ export default function AdminView() {
           <div className="space-y-2">
             <h2 className="text-2xl font-bold font-serif text-[#10243A]">AL Tawi Admin Portal</h2>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Sign in with director password <span className="font-semibold text-[#10243A]">Hasri@1234</span> or your authorized Google account.
+              Sign in with director password or your authorized Google account.
             </p>
           </div>
 

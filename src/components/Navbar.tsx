@@ -79,10 +79,10 @@ export default function Navbar({ currentTab, setCurrentTab }: NavbarProps) {
             <img
               src="/assets/aistudio/altawi_f7eba85e.jpg"
               alt="AL Tawi Travels Logo"
-              className="w-10 h-10 rounded-lg object-contain bg-white p-0.5 shadow-sm group-hover:scale-105 transition-transform shrink-0"
+              className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-cover bg-white p-1 shadow-md group-hover:scale-105 transition-transform shrink-0"
               referrerPolicy="no-referrer"
             />
-            <span className="text-xl font-bold tracking-tight font-serif text-white whitespace-nowrap">
+            <span className="text-lg sm:text-xl font-bold tracking-tight font-serif text-white whitespace-nowrap">
               AL Tawi <span className="text-[#D6AE62]">Travels</span>
             </span>
           </button>

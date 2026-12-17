@@ -18,6 +18,8 @@ import {
 } from 'lucide-react';
 import { DESTINATIONS, TESTIMONIALS, VISA_SUCCESS_HIGHLIGHTS } from '../data';
 import { useLanguage } from '../i18n';
+import CurrencyConverter from './CurrencyConverter';
+import VisaStatusTracker from './VisaStatusTracker';
 
 interface HomeViewProps {
   setCurrentTab: (tab: string) => void;
@@ -458,6 +460,16 @@ export default function HomeView({ setCurrentTab, onSelectDestination }: HomeVie
                 Available around the clock to answer your queries and assist with urgent travel and visa needs.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Visa Status Tracker & Live Currency Converter Section */}
+      <section className="py-20 bg-white border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          <VisaStatusTracker />
+          <div className="max-w-3xl mx-auto">
+            <CurrencyConverter />
           </div>
         </div>
       </section>
