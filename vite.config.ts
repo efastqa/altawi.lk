@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/altawi.lk/',
     plugins: [
       react(),
       tailwindcss(),
@@ -24,6 +25,23 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+        },
+      },
+      {
+        name: 'make-absolute-assets-relative',
+        apply: 'build',
+        generateBundle(_options, bundle): void {
+          for (const output of Object.values(bundle)) {
+            if (output.type === 'chunk') {
+              output.code = output.code
+                .replaceAll('/src/assets/', 'src/assets/')
+                .replaceAll('/assets/', 'assets/');
+            } else if (typeof output.source === 'string') {
+              output.source = output.source
+                .replaceAll('/src/assets/', 'src/assets/')
+                .replaceAll('/assets/', 'assets/');
+            }
           }
         },
       },
