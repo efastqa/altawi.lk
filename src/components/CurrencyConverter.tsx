@@ -31,22 +31,22 @@ export default function CurrencyConverter() {
         <DollarSign className="w-64 h-64 text-[#D6AE62]" />
       </div>
 
-      <div className="relative z-10 space-y-6">
-        <div className="flex items-center justify-between">
+      <div className="relative z-10 space-y-5 sm:space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-[#D6AE62]/20 text-[#D6AE62] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#D6AE62]/20 text-[#D6AE62] flex items-center justify-center shrink-0">
               <ArrowRightLeft className="w-5 h-5" />
             </div>
             <div>
               <span className="text-[11px] uppercase tracking-wider text-[#D6AE62] font-semibold block">
-                Live Exchange Rates
+                Exchange Rates
               </span>
-              <h3 className="text-xl font-bold font-serif">GCC & International Currency Converter</h3>
+              <h3 className="text-lg sm:text-xl font-bold font-serif">GCC & International Currency Converter</h3>
             </div>
           </div>
-          <span className="text-xs text-slate-300 bg-white/10 px-3 py-1 rounded-full flex items-center gap-1.5">
-            <RefreshCw className="w-3 h-3 text-[#167D65] animate-spin" />
-            Live Rates
+          <span className="text-xs text-slate-300 flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap">
+            <RefreshCw className="w-3.5 h-3.5 text-[#D6AE62]" />
+            <span>Reference Rates</span>
           </span>
         </div>
 
@@ -58,7 +58,7 @@ export default function CurrencyConverter() {
               min="1"
               value={amount}
               onChange={(e) => setAmount(Math.max(1, parseFloat(e.target.value) || 0))}
-              className="w-full bg-[#10243A] border border-white/20 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D6AE62]"
+              className="w-full bg-[#10243A] border border-white/20 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D6AE62] tabular-nums"
             />
           </div>
 
@@ -82,16 +82,16 @@ export default function CurrencyConverter() {
           </div>
         </div>
 
-        <div className="bg-white/10 p-5 rounded-2xl border border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 backdrop-blur-md">
+        <div className="bg-white/10 p-4 sm:p-5 rounded-2xl border border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 backdrop-blur-md">
           <div>
             <p className="text-xs text-slate-300">Converted Value in Sri Lankan Rupees (LKR):</p>
-            <p className="text-2xl sm:text-3xl font-bold font-serif text-[#D6AE62] mt-0.5">
+            <p className="text-2xl sm:text-3xl font-bold font-serif text-[#D6AE62] mt-0.5 tabular-nums">
               LKR {convertedLkr.toLocaleString()}
             </p>
           </div>
-          <div className="text-right text-xs text-slate-300">
-            <span>1 {currency} = LKR {rate.toFixed(2)}</span>
-            <p className="text-[11px] text-[#167D65] font-semibold mt-0.5">AL Tawi Travel Desk Rate</p>
+          <div className="text-left sm:text-right text-xs text-slate-300">
+            <span className="tabular-nums">1 {currency} = LKR {rate.toFixed(2)}</span>
+            <p className="text-[11px] text-[#D6AE62] font-semibold mt-0.5">AL Tawi Travel Desk Rate</p>
           </div>
         </div>
       </div>

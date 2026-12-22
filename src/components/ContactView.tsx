@@ -70,7 +70,7 @@ export default function ContactView() {
   return (
     <div className="min-h-screen bg-[#F7F8FA] pb-20">
       {/* Page Header */}
-      <section className="bg-[#10243A] text-white py-20 relative overflow-hidden">
+      <section className="bg-[#10243A] text-white py-12 sm:py-20 relative overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-20">
           <img
             src="/src/assets/images/hero_sri_lanka_1797251058925.jpg"
@@ -83,15 +83,15 @@ export default function ContactView() {
           <span className="text-xs font-semibold uppercase tracking-widest text-[#D6AE62] block mb-3">
             Get in Touch
           </span>
-          <h1 className="text-4xl sm:text-5xl font-bold font-serif mb-4">Contact AL Tawi Travels</h1>
-          <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto font-light">
+          <h1 className="text-3xl sm:text-5xl font-bold font-serif mb-4">Contact AL Tawi Travels</h1>
+          <p className="text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto font-light">
             Have questions about GCC employment visas, flight tickets, or custom Sri Lanka tours? Reach out to Hasri and our Kurunagala team today.
           </p>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
           {/* Left Column: Contact Details */}
           <div className="space-y-8">
             {/* Managing Director Card */}
@@ -129,7 +129,7 @@ export default function ContactView() {
               </div>
             </div>
 
-            <div className="bg-[#10243A] text-white p-8 rounded-3xl shadow-xl space-y-6">
+            <div className="bg-[#10243A] text-white p-6 sm:p-8 rounded-3xl shadow-xl space-y-6">
               <div>
                 <span className="text-xs uppercase tracking-widest text-[#D6AE62] font-semibold block mb-1">
                   Company Details
@@ -220,7 +220,7 @@ export default function ContactView() {
             </div>
 
             {/* Social Links Card */}
-            <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
               <h4 className="text-lg font-bold font-serif text-[#10243A]">Connect With Us</h4>
               <p className="text-slate-600 text-xs leading-relaxed">
                 Follow AL Tawi Travels for GCC job openings, worker flight promos, and Sri Lankan travel inspiration.
@@ -244,7 +244,7 @@ export default function ContactView() {
 
           {/* Right Column: Contact & Inquiry Form */}
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-xl">
+            <div className="bg-white rounded-3xl p-5 sm:p-10 border border-slate-200 shadow-xl">
               <h3 className="text-2xl font-bold font-serif text-[#10243A] mb-2">Send an Inquiry to Hasri</h3>
               <p className="text-slate-600 text-sm mb-8">
                 Fill out the form below with your travel or visa plans. Your inquiry is saved in our desk inbox and ready to share on WhatsApp.

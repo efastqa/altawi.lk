@@ -41,13 +41,13 @@ export default function GalleryView() {
       </section>
 
       {/* Category Filter Tabs */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20 mb-12">
-        <div className="bg-white rounded-2xl shadow-lg p-3 sm:p-4 border border-slate-200 flex items-center justify-center gap-1.5 overflow-x-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20 mb-10 sm:mb-12">
+        <div className="bg-white rounded-2xl shadow-lg p-3 sm:p-4 border border-slate-200 flex flex-wrap items-center justify-center gap-1.5">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2.5 text-xs font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 ${
+              className={`px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 min-h-[40px] ${
                 activeCategory === cat
                   ? 'bg-[#10243A] text-white shadow-sm font-semibold'
                   : 'bg-[#F7F8FA] text-slate-600 hover:bg-slate-200'
@@ -74,11 +74,11 @@ export default function GalleryView() {
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5 sm:p-6">
                 <span className="text-[#D6AE62] text-xs font-semibold uppercase tracking-wider mb-1">{img.category}</span>
-                <h3 className="text-white text-lg font-bold font-serif flex items-center justify-between">
+                <h3 className="text-white text-lg font-bold font-serif flex items-center justify-between gap-2">
                   <span>{img.title}</span>
-                  <ZoomIn className="w-5 h-5 text-white" />
+                  <ZoomIn className="w-5 h-5 text-white shrink-0" />
                 </h3>
               </div>
             </div>

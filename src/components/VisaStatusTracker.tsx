@@ -27,7 +27,7 @@ export default function VisaStatusTracker() {
   };
 
   return (
-    <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xl max-w-3xl mx-auto space-y-8">
+    <div className="bg-white rounded-3xl p-5 sm:p-10 border border-slate-200 shadow-xl max-w-3xl mx-auto space-y-6 sm:space-y-8">
       <div className="text-center space-y-2">
         <span className="text-xs font-semibold uppercase tracking-widest text-[#167D65] block">
           Client Portal
@@ -58,7 +58,7 @@ export default function VisaStatusTracker() {
           </div>
           <button
             type="submit"
-            className="bg-[#167D65] hover:bg-[#136652] text-white px-7 py-3.5 rounded-xl font-semibold text-sm shadow-md transition-all shrink-0"
+            className="bg-[#167D65] hover:bg-[#136652] text-white px-7 py-3.5 rounded-xl font-semibold text-sm shadow-md transition-all shrink-0 whitespace-nowrap min-h-[44px]"
           >
             Check Status
           </button>
@@ -66,14 +66,14 @@ export default function VisaStatusTracker() {
       </form>
 
       {searched && (
-        <div className="bg-[#F7F8FA] p-6 sm:p-8 rounded-2xl border border-slate-200 space-y-6 animate-fadeIn">
-          <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+        <div className="bg-[#F7F8FA] p-5 sm:p-8 rounded-2xl border border-slate-200 space-y-6 animate-fadeIn">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
             <div>
               <span className="text-xs text-slate-500 block">Searched Number</span>
-              <span className="font-bold text-[#10243A] text-sm">{phoneQuery}</span>
+              <span className="font-bold text-[#10243A] text-sm tabular-nums">{phoneQuery}</span>
             </div>
             <span
-              className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
+              className={`self-start sm:self-auto px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider ${
                 resultStatus === 'approved'
                   ? 'bg-green-100 text-green-800'
                   : resultStatus === 'ready'
@@ -119,7 +119,7 @@ export default function VisaStatusTracker() {
             </div>
           </div>
 
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+          <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-600">
             <span>Need immediate confirmation or passport collection details?</span>
             <a
               href={`https://wa.me/94774142153?text=${encodeURIComponent(
@@ -127,7 +127,7 @@ export default function VisaStatusTracker() {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-[#25D366] text-white px-4 py-2 rounded-xl font-semibold shadow-sm hover:bg-[#20ba5a] transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-[#25D366] text-white px-4 py-2.5 rounded-xl font-semibold shadow-sm hover:bg-[#20ba5a] transition-colors whitespace-nowrap min-h-[44px]"
             >
               <Phone className="w-3.5 h-3.5 fill-current" />
               <span>Contact Hasri on WhatsApp</span>

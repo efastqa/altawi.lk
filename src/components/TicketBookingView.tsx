@@ -197,7 +197,7 @@ export default function TicketBookingView({ setCurrentTab }: TicketBookingViewPr
   return (
     <div className="min-h-screen bg-[#F7F8FA] pb-20">
       {/* Page Header */}
-      <section className="bg-[#10243A] text-white py-20 relative overflow-hidden">
+      <section className="bg-[#10243A] text-white py-12 sm:py-20 relative overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-25">
           <img
             src="/src/assets/images/flight_ticket_booking_1797251432251.jpg"
@@ -210,34 +210,34 @@ export default function TicketBookingView({ setCurrentTab }: TicketBookingViewPr
           <span className="text-xs font-semibold uppercase tracking-widest text-[#D6AE62] block mb-3">
             Global Air Travel, Visas & Job Vacancies
           </span>
-          <h1 className="text-4xl sm:text-5xl font-bold font-serif mb-4">
+          <h1 className="text-3xl sm:text-5xl font-bold font-serif mb-4">
             GCC Visas, Ticket Bookings & Job Vacancies
           </h1>
-          <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto font-light">
+          <p className="text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto font-light">
             Instant airline ticketing, verified GCC work visas, and live job vacancies updated by AL Tawi Travels.
           </p>
         </div>
       </section>
 
       {/* Main Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 space-y-16">
-        {/* Toggle between Tabs */}
-        <div className="flex justify-center overflow-x-auto pb-2">
-          <div className="bg-white p-1.5 rounded-2xl shadow-lg border border-slate-200 inline-flex gap-1">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-16 space-y-12 sm:space-y-16">
+        {/* Toggle between Tabs (2x2 Grid on Phone, Single Row on Tablet/Desktop) */}
+        <div className="flex justify-center">
+          <div className="bg-white p-1.5 rounded-2xl shadow-lg border border-slate-200 grid grid-cols-2 sm:inline-flex gap-1.5 w-full sm:w-auto">
             <button
               type="button"
               onClick={() => {
                 setBookingType('flight');
                 setSubmittedWhatsappUrl(null);
               }}
-              className={`flex items-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap min-h-[44px] ${
                 bookingType === 'flight'
                   ? 'bg-[#10243A] text-white shadow-md'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <Plane className="w-4 h-4" />
-              <span>Flight Ticket Booking</span>
+              <Plane className="w-4 h-4 shrink-0" />
+              <span>Flight Tickets</span>
             </button>
             <button
               type="button"
@@ -245,38 +245,38 @@ export default function TicketBookingView({ setCurrentTab }: TicketBookingViewPr
                 setBookingType('visa');
                 setSubmittedWhatsappUrl(null);
               }}
-              className={`flex items-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap min-h-[44px] ${
                 bookingType === 'visa'
                   ? 'bg-[#167D65] text-white shadow-md'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <FileText className="w-4 h-4" />
+              <FileText className="w-4 h-4 shrink-0" />
               <span>GCC Work Visas</span>
             </button>
             <button
               type="button"
               onClick={() => setBookingType('vacancies')}
-              className={`flex items-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap min-h-[44px] ${
                 bookingType === 'vacancies'
                   ? 'bg-[#10243A] text-white shadow-md'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <Briefcase className="w-4 h-4" />
-              <span>Job Vacancies ({vacancies.length})</span>
+              <Briefcase className="w-4 h-4 shrink-0" />
+              <span>Vacancies ({vacancies.length})</span>
             </button>
             <button
               type="button"
               onClick={() => setBookingType('offers')}
-              className={`flex items-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap min-h-[44px] ${
                 bookingType === 'offers'
                   ? 'bg-[#D6AE62] text-[#10243A] shadow-md'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <Tag className="w-4 h-4" />
-              <span>Ticket Offers ({offers.length})</span>
+              <Tag className="w-4 h-4 shrink-0" />
+              <span>Offers ({offers.length})</span>
             </button>
           </div>
         </div>
@@ -314,7 +314,7 @@ export default function TicketBookingView({ setCurrentTab }: TicketBookingViewPr
                   href="https://wa.me/94774142153?text=Hello%20AL%20Tawi%20Travels!%20I%20would%20like%20to%20book%20a%20flight%20ticket."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-[#25D366] hover:bg-[#20ba5a] text-white px-8 py-3.5 rounded-xl font-semibold text-sm shadow-md inline-flex items-center gap-2 transition-all"
+                  className="w-full sm:w-auto bg-[#25D366] hover:bg-[#20ba5a] text-white px-7 sm:px-8 py-3.5 rounded-xl font-semibold text-sm shadow-md inline-flex items-center justify-center gap-2 transition-all min-h-[48px]"
                 >
                   <Phone className="w-4 h-4 fill-current" />
                   <span>Book Flight Ticket via WhatsApp</span>
@@ -325,7 +325,7 @@ export default function TicketBookingView({ setCurrentTab }: TicketBookingViewPr
                 <img
                   src="/src/assets/images/flight_ticket_booking_1797251432251.jpg"
                   alt="Flight Ticket Booking"
-                  className="w-full h-[400px] object-cover"
+                  className="w-full h-60 sm:h-[400px] object-cover"
                   referrerPolicy="no-referrer"
                 />
               </div>
@@ -333,7 +333,7 @@ export default function TicketBookingView({ setCurrentTab }: TicketBookingViewPr
 
             {/* Admin-Only Commission Calculator Widget */}
             {isAdmin ? (
-              <div className="bg-gradient-to-br from-[#10243A] to-[#164269] text-white rounded-3xl p-8 sm:p-10 shadow-2xl border-2 border-[#D6AE62] max-w-3xl mx-auto space-y-6">
+              <div className="bg-gradient-to-br from-[#10243A] to-[#164269] text-white rounded-3xl p-5 sm:p-10 shadow-2xl border-2 border-[#D6AE62] max-w-3xl mx-auto space-y-6">
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
                   <div className="flex items-center gap-2.5">
                     <div className="w-9 h-9 rounded-xl bg-[#D6AE62]/20 flex items-center justify-center text-[#D6AE62]">
@@ -456,7 +456,7 @@ export default function TicketBookingView({ setCurrentTab }: TicketBookingViewPr
                 </button>
               </div>
             ) : (
-              <div className="bg-slate-100 border border-slate-200 rounded-2xl p-6 text-center max-w-3xl mx-auto flex items-center justify-between gap-4">
+              <div className="bg-slate-100 border border-slate-200 rounded-2xl p-5 sm:p-6 max-w-3xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3 text-left">
                   <div className="w-10 h-10 rounded-xl bg-slate-200 flex items-center justify-center text-slate-600 shrink-0">
                     <Lock className="w-5 h-5" />
@@ -472,7 +472,7 @@ export default function TicketBookingView({ setCurrentTab }: TicketBookingViewPr
                     setCurrentTab('admin');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="bg-[#10243A] hover:bg-[#167D65] text-white px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap shadow-sm transition-all"
+                  className="w-full sm:w-auto bg-[#10243A] hover:bg-[#167D65] text-white px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap shadow-sm transition-all min-h-[44px]"
                 >
                   Staff Login
                 </button>
@@ -480,7 +480,7 @@ export default function TicketBookingView({ setCurrentTab }: TicketBookingViewPr
             )}
 
             {/* Flight Booking Form Card */}
-            <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xl max-w-3xl mx-auto">
+            <div className="bg-white rounded-3xl p-5 sm:p-10 lg:p-12 border border-slate-200 shadow-xl max-w-3xl mx-auto">
               <h3 className="text-2xl font-bold font-serif text-[#10243A] mb-2 text-center">
                 Quick Flight Ticket Inquiry
               </h3>
@@ -674,7 +674,7 @@ export default function TicketBookingView({ setCurrentTab }: TicketBookingViewPr
                   href="https://wa.me/94774142153?text=Hello%20AL%20Tawi%20Travels!%20I%20would%20like%20to%20inquire%20about%20GCC%20Work%20Visas."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-[#25D366] hover:bg-[#20ba5a] text-white px-8 py-3.5 rounded-xl font-semibold text-sm shadow-md inline-flex items-center gap-2 transition-all"
+                  className="w-full sm:w-auto bg-[#25D366] hover:bg-[#20ba5a] text-white px-7 sm:px-8 py-3.5 rounded-xl font-semibold text-sm shadow-md inline-flex items-center justify-center gap-2 transition-all min-h-[48px]"
                 >
                   <Phone className="w-4 h-4 fill-current" />
                   <span>Inquire GCC Work Visa via WhatsApp</span>
@@ -685,21 +685,21 @@ export default function TicketBookingView({ setCurrentTab }: TicketBookingViewPr
                 <img
                   src="/src/assets/images/gcc_work_visa_1797251433678.jpg"
                   alt="GCC Work Visa Services"
-                  className="w-full h-[400px] object-cover"
+                  className="w-full h-60 sm:h-[400px] object-cover"
                   referrerPolicy="no-referrer"
                 />
               </div>
             </div>
 
             {/* GCC Countries Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
               {GCC_WORK_VISAS.map((visa, idx) => (
                 <div
                   key={idx}
-                  className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between"
+                  className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between"
                 >
                   <div>
-                    <h3 className="text-2xl font-bold font-serif text-[#10243A] mb-3">{visa.country}</h3>
+                    <h3 className="text-xl sm:text-2xl font-bold font-serif text-[#10243A] mb-3">{visa.country}</h3>
                     <p className="text-slate-600 text-sm leading-relaxed mb-6">{visa.description}</p>
                     <div className="space-y-2 mb-6">
                       {visa.features.map((f, i) => (
@@ -716,7 +716,7 @@ export default function TicketBookingView({ setCurrentTab }: TicketBookingViewPr
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-[#25D366] hover:bg-[#20ba5a] text-white py-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-sm transition-all"
+                    className="bg-[#25D366] hover:bg-[#20ba5a] text-white py-3 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-sm transition-all min-h-[44px]"
                   >
                     <Phone className="w-3.5 h-3.5 fill-current" />
                     <span>Inquire {visa.country} Visa</span>
@@ -726,7 +726,7 @@ export default function TicketBookingView({ setCurrentTab }: TicketBookingViewPr
             </div>
 
             {/* Visa Inquiry Form Card */}
-            <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xl max-w-3xl mx-auto">
+            <div className="bg-white rounded-3xl p-5 sm:p-10 lg:p-12 border border-slate-200 shadow-xl max-w-3xl mx-auto">
               <h3 className="text-2xl font-bold font-serif text-[#10243A] mb-2 text-center">
                 GCC Work Visa Inquiry
               </h3>
@@ -840,16 +840,15 @@ export default function TicketBookingView({ setCurrentTab }: TicketBookingViewPr
                 {vacancies.map((v) => (
                   <div
                     key={v.id}
-                    className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+                    className="bg-white p-5 sm:p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-5 sm:gap-6"
                   >
                     <div className="space-y-2">
-                      <div className="flex items-center gap-3">
-                        <span className="bg-[#167D65]/10 text-[#167D65] px-3 py-1 rounded-full text-xs font-bold">
-                          {v.country}
-                        </span>
-                        <span className="text-xs text-slate-500">Deadline: {v.deadline}</span>
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <span className="font-bold text-[#167D65]">{v.country}</span>
+                        <span aria-hidden="true" className="text-slate-300">·</span>
+                        <span className="text-slate-500">Deadline: {v.deadline}</span>
                       </div>
-                      <h3 className="text-2xl font-bold font-serif text-[#10243A]">{v.title}</h3>
+                      <h3 className="text-xl sm:text-2xl font-bold font-serif text-[#10243A]">{v.title}</h3>
                       <p className="text-sm font-semibold text-[#D6AE62]">Salary: {v.salary}</p>
                       <p className="text-sm text-slate-600 leading-relaxed">{v.description}</p>
                     </div>
@@ -860,7 +859,7 @@ export default function TicketBookingView({ setCurrentTab }: TicketBookingViewPr
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-[#25D366] hover:bg-[#20ba5a] text-white px-6 py-3.5 rounded-xl text-xs font-semibold flex items-center gap-2 shadow-md transition-all whitespace-nowrap shrink-0"
+                      className="w-full md:w-auto bg-[#25D366] hover:bg-[#20ba5a] text-white px-6 py-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-md transition-all whitespace-nowrap shrink-0 min-h-[44px]"
                     >
                       <Phone className="w-4 h-4 fill-current" />
                       <span>Apply via WhatsApp</span>
@@ -888,16 +887,15 @@ export default function TicketBookingView({ setCurrentTab }: TicketBookingViewPr
                 {offers.map((o) => (
                   <div
                     key={o.id}
-                    className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+                    className="bg-white p-5 sm:p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-5 sm:gap-6"
                   >
                     <div className="space-y-2">
-                      <div className="flex items-center gap-3">
-                        <span className="bg-[#D6AE62]/20 text-[#10243A] px-3 py-1 rounded-full text-xs font-bold">
-                          {o.airline}
-                        </span>
-                        <span className="text-xs text-slate-500">Valid Until: {o.validUntil}</span>
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <span className="font-bold text-[#10243A]">{o.airline}</span>
+                        <span aria-hidden="true" className="text-slate-300">·</span>
+                        <span className="text-slate-500">Valid Until: {o.validUntil}</span>
                       </div>
-                      <h3 className="text-2xl font-bold font-serif text-[#10243A]">{o.route}</h3>
+                      <h3 className="text-xl sm:text-2xl font-bold font-serif text-[#10243A]">{o.route}</h3>
                       <p className="text-sm font-semibold text-[#167D65]">Fare: {o.price}</p>
                       <p className="text-sm text-slate-600 leading-relaxed">{o.details}</p>
                     </div>
@@ -908,7 +906,7 @@ export default function TicketBookingView({ setCurrentTab }: TicketBookingViewPr
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-[#25D366] hover:bg-[#20ba5a] text-white px-6 py-3.5 rounded-xl text-xs font-semibold flex items-center gap-2 shadow-md transition-all whitespace-nowrap shrink-0"
+                      className="w-full md:w-auto bg-[#25D366] hover:bg-[#20ba5a] text-white px-6 py-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-md transition-all whitespace-nowrap shrink-0 min-h-[44px]"
                     >
                       <Phone className="w-4 h-4 fill-current" />
                       <span>Book Offer via WhatsApp</span>

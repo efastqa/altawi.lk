@@ -30,18 +30,20 @@ export default function Footer({ setCurrentTab }: FooterProps) {
     encodeURIComponent('Hello AL Tawi Travels! I would like to inquire about GCC Employment Visas or travel packages.');
 
   return (
-    <footer className="bg-[#10243A] text-white pt-16 pb-12 border-t border-white/10">
+    <footer className="bg-[#10243A] text-white pt-14 sm:pt-16 pb-24 sm:pb-12 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mb-12">
           {/* Col 1: Brand Info */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <img
-                src="/assets/aistudio/altawi_f7eba85e.jpg"
-                alt="AL Tawi Travels Logo"
-                className="w-12 h-12 rounded-xl object-cover bg-white p-1 shadow-md"
-                referrerPolicy="no-referrer"
-              />
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-white shadow-md ring-2 ring-[#D6AE62]/70 flex items-center justify-center shrink-0 overflow-hidden">
+                <img
+                  src="/assets/aistudio/al_tawi_tr_b4e569b0.jpg"
+                  alt="AL Tawi Travels Logo"
+                  className="w-full h-full object-contain scale-125"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
               <span className="text-xl font-bold font-serif">AL Tawi Travels</span>
             </div>
             <p className="text-slate-300 text-sm leading-relaxed">{t.footer.tagline}</p>

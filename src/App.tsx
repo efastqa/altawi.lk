@@ -69,26 +69,28 @@ function AppShell() {
 
         {/* Main Content Area */}
         <main className="flex-1">
-          {currentTab === 'home' && (
-            <HomeView
-              setCurrentTab={setCurrentTab}
-              onSelectDestination={handleSelectDestination}
-              onSelectPackage={handleSelectPackage}
-            />
-          )}
-          {currentTab === 'about' && <AboutView setCurrentTab={setCurrentTab} />}
-          {currentTab === 'destinations' && (
-            <DestinationsView
-              selectedDestinationId={selectedDestinationId}
-              onClearSelectedDestination={() => setSelectedDestinationId(null)}
-            />
-          )}
-          {currentTab === 'packages' && <PackagesView selectedPackageId={selectedPackageId} />}
-          {currentTab === 'ticket-booking' && <TicketBookingView setCurrentTab={setCurrentTab} />}
-          {currentTab === 'services' && <ServicesView setCurrentTab={setCurrentTab} />}
-          {currentTab === 'gallery' && <GalleryView />}
-          {currentTab === 'contact' && <ContactView />}
-          {currentTab === 'admin' && <AdminView />}
+          <div key={currentTab} className="animate-page-enter">
+            {currentTab === 'home' && (
+              <HomeView
+                setCurrentTab={setCurrentTab}
+                onSelectDestination={handleSelectDestination}
+                onSelectPackage={handleSelectPackage}
+              />
+            )}
+            {currentTab === 'about' && <AboutView setCurrentTab={setCurrentTab} />}
+            {currentTab === 'destinations' && (
+              <DestinationsView
+                selectedDestinationId={selectedDestinationId}
+                onClearSelectedDestination={() => setSelectedDestinationId(null)}
+              />
+            )}
+            {currentTab === 'packages' && <PackagesView selectedPackageId={selectedPackageId} />}
+            {currentTab === 'ticket-booking' && <TicketBookingView setCurrentTab={setCurrentTab} />}
+            {currentTab === 'services' && <ServicesView setCurrentTab={setCurrentTab} />}
+            {currentTab === 'gallery' && <GalleryView />}
+            {currentTab === 'contact' && <ContactView />}
+            {currentTab === 'admin' && <AdminView />}
+          </div>
         </main>
 
         {/* Floating WhatsApp Quick Button */}

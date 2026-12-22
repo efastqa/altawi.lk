@@ -36,7 +36,7 @@ export default function HomeView({ setCurrentTab, onSelectDestination }: HomeVie
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-[78vh] sm:min-h-[82vh] flex items-center justify-center text-white overflow-hidden">
+      <section className="relative min-h-[70vh] sm:min-h-[78vh] lg:min-h-[82vh] flex items-center justify-center text-white overflow-hidden">
         {/* Background Image with Scrim */}
         <div className="absolute inset-0 z-0">
           <img
@@ -49,8 +49,8 @@ export default function HomeView({ setCurrentTab, onSelectDestination }: HomeVie
         </div>
 
         {/* Hero Content */}
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-16 sm:py-20">
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#D6AE62] mb-5">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-12 sm:py-16 lg:py-20">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#D6AE62] mb-4 sm:mb-5">
             <span>{t.hero.badge}</span>
             <span aria-hidden="true" className="text-white/40">·</span>
             <span>SLBFE Lic. L L NO 2465</span>
@@ -60,7 +60,7 @@ export default function HomeView({ setCurrentTab, onSelectDestination }: HomeVie
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6 font-serif leading-[1.12] text-balance max-w-4xl mx-auto"
+            className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-5 sm:mb-6 font-serif leading-[1.14] text-balance max-w-4xl mx-auto"
           >
             {t.hero.title.split(' ').map((word, i) => (
               <motion.span
@@ -79,19 +79,19 @@ export default function HomeView({ setCurrentTab, onSelectDestination }: HomeVie
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto mb-10 font-sans font-normal leading-relaxed"
+            className="text-sm sm:text-lg text-slate-200 max-w-2xl mx-auto mb-8 sm:mb-10 font-sans font-normal leading-relaxed"
           >
             {t.hero.subtitle}
           </motion.p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
             <button
               type="button"
               onClick={() => {
                 setCurrentTab('ticket-booking');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="w-full sm:w-auto bg-[#167D65] hover:bg-[#136652] text-white px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2 group whitespace-nowrap"
+              className="w-full sm:w-auto bg-[#167D65] hover:bg-[#136652] text-white px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2 group whitespace-nowrap min-h-[48px]"
             >
               <FileText className="w-4 h-4" />
               <span>{t.hero.applyCta}</span>
@@ -102,7 +102,7 @@ export default function HomeView({ setCurrentTab, onSelectDestination }: HomeVie
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto bg-[#25D366] hover:bg-[#20ba5a] text-white px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2.5 whitespace-nowrap"
+              className="w-full sm:w-auto bg-[#25D366] hover:bg-[#20ba5a] text-white px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2.5 whitespace-nowrap min-h-[48px]"
             >
               <Phone className="w-4 h-4 fill-current" />
               <span>{t.hero.whatsappCta}</span>
@@ -110,11 +110,11 @@ export default function HomeView({ setCurrentTab, onSelectDestination }: HomeVie
           </div>
 
           {/* Trust Metrics Bar */}
-          <div className="mt-14 pt-8 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          <div className="mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
             {t.hero.trust.map((item, idx) => (
               <div key={idx} className="flex flex-col items-center">
-                <span className="text-2xl sm:text-3xl font-bold font-serif text-[#D6AE62] tabular-nums">{item.label}</span>
-                <span className="text-xs text-slate-300 mt-1 uppercase tracking-wider font-medium">
+                <span className="text-xl sm:text-3xl font-bold font-serif text-[#D6AE62] tabular-nums">{item.label}</span>
+                <span className="text-[11px] sm:text-xs text-slate-300 mt-1 uppercase tracking-wider font-medium">
                   {item.sub}
                 </span>
               </div>
@@ -124,22 +124,22 @@ export default function HomeView({ setCurrentTab, onSelectDestination }: HomeVie
       </section>
 
       {/* Flagship Focus: GCC Work Visas & Flight Ticket Bookings */}
-      <section className="py-20 bg-white">
+      <section className="py-14 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
             <span className="text-xs font-semibold uppercase tracking-widest text-[#167D65] block mb-2">
               {t.flagship.eyebrow}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#10243A] font-serif mb-4">
+            <h2 className="text-2xl sm:text-4xl font-bold text-[#10243A] font-serif mb-4">
               {t.flagship.title}
             </h2>
             <p className="text-slate-600 text-sm sm:text-base">{t.flagship.subtitle}</p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 mb-12 sm:mb-16">
             {/* GCC Work Visa Feature Card */}
             <div className="bg-[#F7F8FA] rounded-3xl overflow-hidden border border-slate-200 shadow-md hover:shadow-xl transition-all flex flex-col justify-between group">
-              <div className="relative h-72 overflow-hidden">
+              <div className="relative h-56 sm:h-72 overflow-hidden">
                 <img
                   src="/src/assets/images/gcc_work_visa_1797251433678.jpg"
                   alt="GCC Work Visa Services"
@@ -155,14 +155,14 @@ export default function HomeView({ setCurrentTab, onSelectDestination }: HomeVie
                 </div>
               </div>
 
-              <div className="p-8 space-y-6 flex-1 flex flex-col justify-between">
+              <div className="p-5 sm:p-8 space-y-6 flex-1 flex flex-col justify-between">
                 <p className="text-slate-700 text-sm leading-relaxed">{t.flagship.visaDesc}</p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {[
                     'UAE MOHRE & Residence Visas',
                     'Saudi Muqeem & Qiwa Visas',
-                    'Qatar Employment Permits',
+                    'Qatar HAYA A1, A2 & Work Visas',
                     'Oman & Bahrain Work Visas',
                     'Medical & ID Assistance',
                     'Fast-Track Attestation',
@@ -174,13 +174,14 @@ export default function HomeView({ setCurrentTab, onSelectDestination }: HomeVie
                   ))}
                 </div>
 
-                <div className="pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+                <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                   <button
+                    type="button"
                     onClick={() => {
                       setCurrentTab('ticket-booking');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="text-xs font-semibold text-[#167D65] hover:text-[#10243A] flex items-center gap-1"
+                    className="text-xs font-semibold text-[#167D65] hover:text-[#10243A] flex items-center justify-center sm:justify-start gap-1 py-2"
                   >
                     <span>{t.flagship.visaLink}</span> <ArrowRight className="w-3.5 h-3.5" />
                   </button>
@@ -188,7 +189,7 @@ export default function HomeView({ setCurrentTab, onSelectDestination }: HomeVie
                     href="https://wa.me/94774142153?text=Hello%20AL%20Tawi%20Travels!%20I%20would%20like%20to%20apply%20for%20a%20GCC%20Work%20Visa."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-[#25D366] hover:bg-[#20ba5a] text-white px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 shadow-md transition-all"
+                    className="bg-[#25D366] hover:bg-[#20ba5a] text-white px-5 py-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-md transition-all whitespace-nowrap min-h-[44px]"
                   >
                     <Phone className="w-3.5 h-3.5 fill-current" />
                     <span>{t.flagship.visaBtn}</span>
@@ -199,7 +200,7 @@ export default function HomeView({ setCurrentTab, onSelectDestination }: HomeVie
 
             {/* Flight Ticket Booking Feature Card */}
             <div className="bg-[#F7F8FA] rounded-3xl overflow-hidden border border-slate-200 shadow-md hover:shadow-xl transition-all flex flex-col justify-between group">
-              <div className="relative h-72 overflow-hidden">
+              <div className="relative h-56 sm:h-72 overflow-hidden">
                 <img
                   src="/src/assets/images/flight_ticket_booking_1797251432251.jpg"
                   alt="Flight Ticket Booking"
@@ -215,7 +216,7 @@ export default function HomeView({ setCurrentTab, onSelectDestination }: HomeVie
                 </div>
               </div>
 
-              <div className="p-8 space-y-6 flex-1 flex flex-col justify-between">
+              <div className="p-5 sm:p-8 space-y-6 flex-1 flex flex-col justify-between">
                 <p className="text-slate-700 text-sm leading-relaxed">{t.flagship.flightDesc}</p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -234,13 +235,14 @@ export default function HomeView({ setCurrentTab, onSelectDestination }: HomeVie
                   ))}
                 </div>
 
-                <div className="pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+                <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                   <button
+                    type="button"
                     onClick={() => {
                       setCurrentTab('ticket-booking');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="text-xs font-semibold text-[#167D65] hover:text-[#10243A] flex items-center gap-1"
+                    className="text-xs font-semibold text-[#167D65] hover:text-[#10243A] flex items-center justify-center sm:justify-start gap-1 py-2"
                   >
                     <span>{t.flagship.flightLink}</span> <ArrowRight className="w-3.5 h-3.5" />
                   </button>
@@ -248,7 +250,7 @@ export default function HomeView({ setCurrentTab, onSelectDestination }: HomeVie
                     href="https://wa.me/94774142153?text=Hello%20AL%20Tawi%20Travels!%20I%20would%20like%20to%20book%20a%20flight%20ticket."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-[#25D366] hover:bg-[#20ba5a] text-white px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 shadow-md transition-all"
+                    className="bg-[#25D366] hover:bg-[#20ba5a] text-white px-5 py-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-md transition-all whitespace-nowrap min-h-[44px]"
                   >
                     <Phone className="w-3.5 h-3.5 fill-current" />
                     <span>{t.flagship.flightBtn}</span>
@@ -258,24 +260,26 @@ export default function HomeView({ setCurrentTab, onSelectDestination }: HomeVie
             </div>
           </div>
 
-          <div className="text-center flex flex-wrap items-center justify-center gap-4">
+          <div className="text-center flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4">
             <button
+              type="button"
               onClick={() => {
                 setCurrentTab('ticket-booking');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="bg-[#10243A] hover:bg-[#167D65] text-white px-8 py-4 rounded-xl font-semibold text-sm shadow-md transition-all inline-flex items-center gap-2"
+              className="bg-[#10243A] hover:bg-[#167D65] text-white px-6 sm:px-8 py-4 rounded-xl font-semibold text-sm shadow-md transition-all inline-flex items-center justify-center gap-2 min-h-[48px]"
             >
               <span>{t.flagship.exploreAll}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
             <button
+              type="button"
               onClick={() => {
                 setCurrentTab('ticket-booking');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="bg-[#F7F8FA] hover:bg-slate-100 text-[#10243A] border border-slate-300 px-6 py-4 rounded-xl font-semibold text-sm transition-all inline-flex items-center gap-2"
+              className="bg-[#F7F8FA] hover:bg-slate-100 text-[#10243A] border border-slate-300 px-6 py-4 rounded-xl font-semibold text-sm transition-all inline-flex items-center justify-center gap-2 min-h-[48px]"
             >
               <ClipboardCheck className="w-4 h-4 text-[#167D65]" />
               <span>{t.showcase.checklistCta}</span>
@@ -465,8 +469,8 @@ export default function HomeView({ setCurrentTab, onSelectDestination }: HomeVie
       </section>
 
       {/* Interactive Visa Status Tracker & Live Currency Converter Section */}
-      <section className="py-20 bg-white border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <section className="py-14 sm:py-20 bg-white border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-16">
           <VisaStatusTracker />
           <div className="max-w-3xl mx-auto">
             <CurrencyConverter />

@@ -101,13 +101,13 @@ export default function PackagesView({ selectedPackageId }: PackagesViewProps) {
       </section>
 
       {/* Category Filter Tabs */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20 mb-12">
-        <div className="bg-white rounded-2xl shadow-lg p-3 sm:p-4 border border-slate-200 flex items-center justify-center gap-1.5 overflow-x-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20 mb-10 sm:mb-12">
+        <div className="bg-white rounded-2xl shadow-lg p-3 sm:p-4 border border-slate-200 flex flex-wrap items-center justify-center gap-1.5">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-5 py-2.5 text-xs font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 ${
+              className={`px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 min-h-[40px] ${
                 selectedCategory === cat
                   ? 'bg-[#10243A] text-white shadow-sm font-semibold'
                   : 'bg-[#F7F8FA] text-slate-600 hover:bg-slate-200'
@@ -207,7 +207,7 @@ export default function PackagesView({ selectedPackageId }: PackagesViewProps) {
               <X className="w-5 h-5" />
             </button>
 
-            <div className="relative h-64">
+            <div className="relative h-52 sm:h-64">
               <img
                 src={activeModalPkg.image}
                 alt={activeModalPkg.title}
@@ -215,15 +215,15 @@ export default function PackagesView({ selectedPackageId }: PackagesViewProps) {
                 referrerPolicy="no-referrer"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 text-white">
+              <div className="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6 text-white">
                 <span className="bg-[#D6AE62] text-[#10243A] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider inline-block mb-2">
                   {activeModalPkg.duration}
                 </span>
-                <h2 className="text-3xl font-bold font-serif">{activeModalPkg.title}</h2>
+                <h2 className="text-2xl sm:text-3xl font-bold font-serif">{activeModalPkg.title}</h2>
               </div>
             </div>
 
-            <div className="p-8 space-y-6">
+            <div className="p-5 sm:p-8 space-y-6">
               <div>
                 <h4 className="text-sm font-semibold uppercase tracking-wider text-[#10243A] mb-2">Package Overview</h4>
                 <p className="text-slate-600 text-sm leading-relaxed">{activeModalPkg.description}</p>

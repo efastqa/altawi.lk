@@ -16,7 +16,7 @@ export default function AboutView({ setCurrentTab }: AboutViewProps) {
     <div className="min-h-screen bg-white">
       
       {/* Page Header */}
-      <section className="bg-[#10243A] text-white py-20 relative overflow-hidden">
+      <section className="bg-[#10243A] text-white py-12 sm:py-20 relative overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-20">
           <img
             src="/src/assets/images/destinations_sri_lanka_1797251059079.jpg"
@@ -27,17 +27,17 @@ export default function AboutView({ setCurrentTab }: AboutViewProps) {
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="text-xs font-semibold uppercase tracking-widest text-[#D6AE62] block mb-3">About Our Company</span>
-          <h1 className="text-4xl sm:text-5xl font-bold font-serif mb-4">Welcome to AL Tawi Travels</h1>
-          <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto font-light">
+          <h1 className="text-3xl sm:text-5xl font-bold font-serif mb-4">Welcome to AL Tawi Travels</h1>
+          <p className="text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto font-light">
             Crafting unforgettable Sri Lankan journeys with personalized care, luxury transport, and authentic local expertise.
           </p>
         </div>
       </section>
 
       {/* Owner & Company Story */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             
             <div className="space-y-6">
               <span className="text-xs font-semibold uppercase tracking-widest text-[#167D65] block">Founder & Director</span>
@@ -67,7 +67,7 @@ export default function AboutView({ setCurrentTab }: AboutViewProps) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-[#25D366] hover:bg-[#20ba5a] text-white px-6 py-3.5 rounded-xl font-medium text-sm shadow-md transition-all flex items-center gap-2"
+                  className="w-full sm:w-auto justify-center bg-[#25D366] hover:bg-[#20ba5a] text-white px-6 py-3.5 rounded-xl font-medium text-sm shadow-md transition-all flex items-center gap-2 min-h-[44px]"
                 >
                   <Phone className="w-4 h-4 fill-current" />
                   <span>Chat Directly with Hasri</span>
@@ -88,7 +88,7 @@ export default function AboutView({ setCurrentTab }: AboutViewProps) {
                 <img
                   src="/src/assets/images/tours_sri_lanka_1797251060480.jpg"
                   alt="Sri Lanka scenic train journey"
-                  className="w-full h-[320px] object-cover"
+                  className="w-full h-60 sm:h-[320px] object-cover"
                   referrerPolicy="no-referrer"
                 />
               </div>
@@ -103,11 +103,11 @@ export default function AboutView({ setCurrentTab }: AboutViewProps) {
       </section>
 
       {/* Vision & Mission */}
-      <section className="py-20 bg-[#F7F8FA]">
+      <section className="py-12 sm:py-20 bg-[#F7F8FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             
-            <div className="bg-white p-8 sm:p-10 rounded-2xl border border-slate-200 shadow-sm">
+            <div className="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-sm">
               <div className="w-12 h-12 rounded-xl bg-[#167D65]/10 flex items-center justify-center text-[#167D65] mb-6">
                 <Compass className="w-6 h-6" />
               </div>
@@ -117,7 +117,7 @@ export default function AboutView({ setCurrentTab }: AboutViewProps) {
               </p>
             </div>
 
-            <div className="bg-white p-8 sm:p-10 rounded-2xl border border-slate-200 shadow-sm">
+            <div className="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-sm">
               <div className="w-12 h-12 rounded-xl bg-[#167D65]/10 flex items-center justify-center text-[#167D65] mb-6">
                 <Heart className="w-6 h-6" />
               </div>
@@ -132,16 +132,16 @@ export default function AboutView({ setCurrentTab }: AboutViewProps) {
       </section>
 
       {/* Why Travelers Trust Us */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
             <span className="text-xs font-semibold uppercase tracking-widest text-[#167D65] block mb-2">Commitment to Excellence</span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#10243A] font-serif mb-4">Why Travelers Trust AL Tawi Travels</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold text-[#10243A] font-serif mb-4">Why Travelers Trust AL Tawi Travels</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             
-            <div className="bg-[#F7F8FA] p-8 rounded-2xl border border-slate-200">
+            <div className="bg-[#F7F8FA] p-6 sm:p-8 rounded-2xl border border-slate-200">
               <div className="w-10 h-10 rounded-lg bg-[#167D65] text-white flex items-center justify-center mb-6 font-bold font-serif">
                 01
               </div>
@@ -151,7 +151,7 @@ export default function AboutView({ setCurrentTab }: AboutViewProps) {
               </p>
             </div>
 
-            <div className="bg-[#F7F8FA] p-8 rounded-2xl border border-slate-200">
+            <div className="bg-[#F7F8FA] p-6 sm:p-8 rounded-2xl border border-slate-200">
               <div className="w-10 h-10 rounded-lg bg-[#167D65] text-white flex items-center justify-center mb-6 font-bold font-serif">
                 02
               </div>
@@ -161,7 +161,7 @@ export default function AboutView({ setCurrentTab }: AboutViewProps) {
               </p>
             </div>
 
-            <div className="bg-[#F7F8FA] p-8 rounded-2xl border border-slate-200">
+            <div className="bg-[#F7F8FA] p-6 sm:p-8 rounded-2xl border border-slate-200">
               <div className="w-10 h-10 rounded-lg bg-[#167D65] text-white flex items-center justify-center mb-6 font-bold font-serif">
                 03
               </div>
@@ -173,10 +173,10 @@ export default function AboutView({ setCurrentTab }: AboutViewProps) {
 
           </div>
 
-          <div className="mt-16 text-center">
+          <div className="mt-10 sm:mt-16 text-center">
             <button
               onClick={() => { setCurrentTab('packages'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className="bg-[#10243A] hover:bg-[#167D65] text-white px-8 py-4 rounded-xl font-medium text-sm transition-colors shadow-md"
+              className="w-full sm:w-auto bg-[#10243A] hover:bg-[#167D65] text-white px-8 py-4 rounded-xl font-medium text-sm transition-colors shadow-md min-h-[44px]"
             >
               Explore Our Tour Packages
             </button>

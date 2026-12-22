@@ -74,12 +74,12 @@ export default function DestinationsView({ selectedDestinationId, onClearSelecte
             </div>
 
             {/* Region Tabs (Interactive Filter Controls) */}
-            <div className="flex items-center gap-1.5 overflow-x-auto w-full lg:w-auto pb-2 lg:pb-0">
+            <div className="flex flex-wrap items-center gap-1.5 w-full lg:w-auto">
               {regions.map((reg) => (
                 <button
                   key={reg}
                   onClick={() => setSelectedRegion(reg)}
-                  className={`px-4 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                  className={`px-3.5 sm:px-4 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[40px] ${
                     selectedRegion === reg
                       ? 'bg-[#10243A] text-white shadow-sm'
                       : 'bg-[#F7F8FA] text-slate-600 hover:bg-slate-200'
@@ -179,7 +179,7 @@ export default function DestinationsView({ selectedDestinationId, onClearSelecte
               <X className="w-5 h-5" />
             </button>
 
-            <div className="relative h-72">
+            <div className="relative h-52 sm:h-72">
               <img
                 src={activeModalDest.image}
                 alt={activeModalDest.name}
@@ -187,16 +187,16 @@ export default function DestinationsView({ selectedDestinationId, onClearSelecte
                 referrerPolicy="no-referrer"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 text-white">
+              <div className="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6 text-white">
                 <span className="bg-[#167D65] text-white px-3 py-1 rounded-full text-xs font-medium inline-block mb-2">
                   {activeModalDest.region}
                 </span>
-                <h2 className="text-3xl font-bold font-serif">{activeModalDest.name}</h2>
+                <h2 className="text-2xl sm:text-3xl font-bold font-serif">{activeModalDest.name}</h2>
                 <p className="text-xs text-slate-200 mt-1">{activeModalDest.tagline}</p>
               </div>
             </div>
 
-            <div className="p-8 space-y-6">
+            <div className="p-5 sm:p-8 space-y-6">
               <div>
                 <h4 className="text-sm font-semibold uppercase tracking-wider text-[#10243A] mb-2">Overview</h4>
                 <p className="text-slate-600 text-sm leading-relaxed">{activeModalDest.description}</p>

@@ -13,9 +13,42 @@ body {
   font-family: var(--font-sans);
   background-color: var(--color-softbg);
   color: #1A202C;
+  overflow-x: clip;
+  scroll-behavior: smooth;
 }
 
 h1, h2, h3, h4, .font-serif {
   font-family: var(--font-serif);
 }
+
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse-slow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
 

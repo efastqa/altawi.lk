@@ -132,7 +132,7 @@ export default function OfficeMap() {
           href={DIRECTIONS_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 bg-[#10243A] hover:bg-[#167D65] text-white px-5 py-3 rounded-xl text-xs font-semibold transition-colors shrink-0 self-start md:self-auto"
+          className="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-[#10243A] hover:bg-[#167D65] text-white px-5 py-3 rounded-xl text-xs font-semibold transition-colors shrink-0 min-h-[44px]"
         >
           <span>{t.officeMap.directionsCta}</span>
           <ExternalLink className="w-3.5 h-3.5" />
@@ -140,7 +140,7 @@ export default function OfficeMap() {
       </div>
 
       {/* Explicit sized container required for Google Maps (CF2) */}
-      <div className="w-full h-[380px] rounded-2xl overflow-hidden border border-slate-200 bg-[#F7F8FA] relative">
+      <div className="w-full h-[280px] sm:h-[380px] rounded-2xl overflow-hidden border border-slate-200 bg-[#F7F8FA] relative">
         {mapFailed || lookupError ? (
           <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center space-y-3">
             <div className="w-12 h-12 rounded-2xl bg-[#10243A]/10 text-[#10243A] flex items-center justify-center">

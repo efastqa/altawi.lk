@@ -36,7 +36,7 @@ export default function ServicesView({ setCurrentTab }: ServicesViewProps) {
     <div className="min-h-screen bg-[#F7F8FA] pb-20">
       
       {/* Page Header */}
-      <section className="bg-[#10243A] text-white py-20 relative overflow-hidden">
+      <section className="bg-[#10243A] text-white py-12 sm:py-20 relative overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-20">
           <img
             src="/src/assets/images/hero_sri_lanka_1797251058925.jpg"
@@ -47,20 +47,20 @@ export default function ServicesView({ setCurrentTab }: ServicesViewProps) {
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="text-xs font-semibold uppercase tracking-widest text-[#D6AE62] block mb-3">Professional Hospitality</span>
-          <h1 className="text-4xl sm:text-5xl font-bold font-serif mb-4">Our Travel Services</h1>
-          <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto font-light">
+          <h1 className="text-3xl sm:text-5xl font-bold font-serif mb-4">Our Travel Services</h1>
+          <p className="text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto font-light">
             From airport pickups and private chauffeured transport to wildlife safaris and honeymoon planning, we handle every detail.
           </p>
         </div>
       </section>
 
       {/* Services Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {SERVICES.map((service: TravelService) => (
             <div
               key={service.id}
-              className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+              className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 <div className="w-14 h-14 rounded-2xl bg-[#167D65]/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
@@ -85,13 +85,13 @@ export default function ServicesView({ setCurrentTab }: ServicesViewProps) {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <span className="text-xs font-semibold text-[#10243A]">Available 24/7</span>
                 <a
                   href={getWhatsAppUrl(service.title)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-[#25D366] hover:bg-[#20ba5a] text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-all"
+                  className="bg-[#25D366] hover:bg-[#20ba5a] text-white px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-all min-h-[44px] sm:min-h-0"
                 >
                   <Phone className="w-3.5 h-3.5 fill-current" />
                   <span>Inquire via WhatsApp</span>
@@ -102,7 +102,7 @@ export default function ServicesView({ setCurrentTab }: ServicesViewProps) {
         </div>
 
         {/* Bottom CTA Box */}
-        <div className="mt-16 bg-[#10243A] text-white rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+        <div className="mt-12 sm:mt-16 bg-[#10243A] text-white rounded-3xl p-6 sm:p-12 text-center relative overflow-hidden">
           <div className="absolute inset-0 z-0 opacity-10">
             <img
               src="/src/assets/images/destinations_sri_lanka_1797251059079.jpg"
@@ -112,14 +112,14 @@ export default function ServicesView({ setCurrentTab }: ServicesViewProps) {
             />
           </div>
           <div className="relative z-10 max-w-3xl mx-auto space-y-4">
-            <h3 className="text-3xl font-bold font-serif">Need a Custom Combination of Services?</h3>
+            <h3 className="text-2xl sm:text-3xl font-bold font-serif">Need a Custom Combination of Services?</h3>
             <p className="text-slate-300 text-sm sm:text-base">
               Whether you need airport transfer combined with hotel bookings and private transport, Hasri is ready to arrange it all for you.
             </p>
             <div className="pt-4">
               <button
                 onClick={() => { setCurrentTab('contact'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                className="bg-[#D6AE62] hover:bg-[#c29b52] text-[#10243A] px-8 py-3.5 rounded-xl font-bold text-sm shadow-lg transition-all inline-flex items-center gap-2"
+                className="w-full sm:w-auto justify-center bg-[#D6AE62] hover:bg-[#c29b52] text-[#10243A] px-8 py-3.5 rounded-xl font-bold text-sm shadow-lg transition-all inline-flex items-center gap-2 min-h-[44px]"
               >
                 <span>Contact AL Tawi Travels</span>
                 <ArrowRight className="w-4 h-4" />
